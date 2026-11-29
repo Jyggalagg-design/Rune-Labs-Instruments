@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUNE Labs — Free synths for electronic music</title>
-<meta name="description" content="Free synths for electronic music by RUNE Labs: 707-X acid, TITAN bass, KOJIRA pads and PHOTON leads. Free for Linux. Windows coming soon.">
+<meta name="description" content="Free synths for electronic music by RUNE Labs: 707-X acid, TITAN bass, KOJIRA pads and PHOTON leads. Free for Linux, and TITAN is on Windows too.">
 <meta property="og:title" content="RUNE Labs — Free synths for electronic music">
-<meta property="og:description" content="707-X acid, TITAN bass, KOJIRA pads, PHOTON leads. Free for Linux. Windows coming soon.">
+<meta property="og:description" content="707-X acid, TITAN bass, KOJIRA pads, PHOTON leads. Free for Linux, and TITAN is on Windows too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jyggalagg-design.github.io/Rune-Labs-Instruments/">
 <meta property="og:image" content="https://jyggalagg-design.github.io/Rune-Labs-Instruments/assets/share.jpg">
@@ -178,7 +178,7 @@ dialog .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-
     <div>
       <p class="eyebrow">RUNE Labs</p>
       <h1>Free synths for electronic music.</h1>
-      <p class="sub">Acid, bass, pads and leads. Built by one developer and tuned by ear. Free for Linux today; Windows is on the way.</p>
+      <p class="sub">Acid, bass, pads and leads. Built by one developer and tuned by ear. Free for Linux today. TITAN is on Windows too, and the others are on the way.</p>
       <div class="cta">
         <a class="btn" href="#instruments">Get the instruments</a>
         <button class="btn ghost" type="button" data-play="all-six" data-title="All six instruments">Hear all six · 42 s</button>
@@ -216,7 +216,7 @@ dialog .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-
     <div class="notes">
       <div class="note">
         <h4>What it runs on</h4>
-        <p>This preview targets Linux Mint 22 and Ubuntu 24.04 on x86-64, with Python 3.12 and GTK 3.</p>
+        <p>This preview targets Linux Mint 22 and Ubuntu 24.04 on x86-64, with Python 3.12 and GTK 3. TITAN also comes for 64-bit Windows 10 and 11: extract the zip and double-click Start TITAN.cmd.</p>
       </div>
       <div class="note">
         <h4>What you can do with it</h4>
@@ -225,7 +225,7 @@ dialog .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-
       <div class="note">
         <h4>In the works</h4>
         <ul>
-          <li>Windows builds</li>
+          <li>Windows builds of the other instruments</li>
           <li>CLAP and VST plug-ins</li>
           <li>HALCYON and METEORITE</li>
           <li>A rack that holds all of them in one place</li>
@@ -301,14 +301,16 @@ const LINKS = {
    gives you into "action", and the name it uses for the email field into "field". */
 const SIGNUP = { action: "", field: "email" };
 
-/* One entry per instrument. Set "file" to "" for one that is not out yet. */
+/* One entry per instrument. Set "file" to "" for one that is not out yet.
+   Add win:"<zip name>" and winSize for an instrument that also has a Windows download. */
 const INSTRUMENTS = [
   { id:"707x",      name:"707-X",     kind:"Acid synthesizer",        acc:"#8dff3a",
     line:"Classic, Modern and Void acid with a 16-step sequencer.",
     build:"0.9.0 beta",  size:"2.7 MB",  secs:9,  file:"707-X-Linux-x86_64.tar.gz" },
   { id:"titan",     name:"TITAN",     kind:"Bass synthesizer",        acc:"#ff8a3c",
-    line:"Driving bass with 12 performance macros.",
-    build:"0.7.0",       size:"3.3 MB",  secs:28, file:"TITAN-Linux-x86_64.tar.gz" },
+    line:"Driving bass: 91 sounds and 12 performance macros.",
+    build:"0.8.0",       size:"3.3 MB",  secs:28, file:"TITAN-Linux-x86_64.tar.gz",
+    win:"TITAN-Windows-x64.zip", winSize:"72 MB" },
   { id:"kojira",    name:"KOJIRA",    kind:"Pad synthesizer",         acc:"#45e3d3",
     line:"Wide strings, glassy chimes and progressive trance pads.",
     build:"0.1.0",       size:"0.6 MB",  secs:31, file:"KOJIRA-Linux-x86_64.tar.gz" },
@@ -337,8 +339,12 @@ document.getElementById("grid").innerHTML = INSTRUMENTS.map(i => `
       <h3>${esc(i.name)}</h3>
       <p>${esc(i.line)}</p>
       ${i.file
-        ? `<span class="meta">Free · Linux · build ${esc(i.build)} · ${esc(i.size)}</span>
-           <a class="btn" href="${RELEASE + i.file}">Download for Linux</a>`
+        ? (i.win
+          ? `<span class="meta">Free · build ${esc(i.build)} · Linux ${esc(i.size)} · Windows ${esc(i.winSize)}</span>
+             <a class="btn" href="${RELEASE + i.file}">Download for Linux</a>
+             <a class="btn" href="${RELEASE + i.win}">Download for Windows</a>`
+          : `<span class="meta">Free · Linux · build ${esc(i.build)} · ${esc(i.size)}</span>
+             <a class="btn" href="${RELEASE + i.file}">Download for Linux</a>`)
         : `<span class="meta">Not out yet</span><span class="soon">Coming soon</span>`}
     </div>
   </article>`).join("");
