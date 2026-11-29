@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNE Labs — Free synths for electronic music</title>
+<meta name="description" content="Free synths for electronic music by RUNE Labs: 707-X acid, TITAN bass, KOJIRA pads and PHOTON leads. Free for Linux. Windows coming soon.">
+<meta property="og:title" content="RUNE Labs — Free synths for electronic music">
+<meta property="og:description" content="707-X acid, TITAN bass, KOJIRA pads, PHOTON leads. Free for Linux. Windows coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jyggalagg-design.github.io/Rune-Labs-Instruments/">
+<meta property="og:image" content="https://jyggalagg-design.github.io/Rune-Labs-Instruments/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jyggalagg-design.github.io/Rune-Labs-Instruments/">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:"Celestial";src:url("assets/celestial.ttf") format("truetype");font-display:swap}
+:root{
+  --bg:#04060a; --panel:#0b0f17; --panel2:#111724; --line:#1c2434;
+  --text:#e9ecf3; --muted:#8f99ad; --acc:#7fd4ff;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:17px/1.55 system-ui,-apple-system,"Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.brand{font-family:"Celestial",serif;letter-spacing:.14em;font-weight:400}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(4,6,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+header img{width:38px;height:38px;mix-blend-mode:screen}
+header .brand{font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:22px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--text)}
+@media (max-width:560px){header nav a.hide-s{display:none} header .brand{font-size:19px} header .wrap{gap:10px}}
+@media (max-width:440px){header nav a.hide-xs{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;
+  border:1px solid var(--acc);color:#05070b;background:var(--acc);font:inherit;font-weight:650;font-size:15.5px;text-decoration:none;cursor:pointer;
+  transition:transform .12s ease, filter .12s ease}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:#33405a}
+.btn.ghost:hover{border-color:var(--text)}
+.btn:focus-visible,.play:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;pointer-events:none;
+  background:radial-gradient(40% 50% at 22% 30%,rgba(79,214,232,.16),transparent 70%),
+             radial-gradient(40% 55% at 82% 55%,rgba(167,139,250,.16),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
+.eyebrow{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-size:clamp(36px,6.2vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 18px;font-weight:750}
+.hero p.sub{font-size:clamp(17px,2.1vw,20px);color:#c3cad8;max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.hero-media{justify-self:center;width:min(100%,320px)}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:40px;padding-bottom:44px}
+  .hero-media{width:min(78%,300px)}
+}
+
+/* media tiles */
+.play{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;color:inherit}
+.play img{width:100%;height:100%;object-fit:cover}
+.play::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 38%);pointer-events:none}
+.play .tri{position:absolute;left:14px;bottom:14px;z-index:1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff}
+.play .tri i{width:42px;height:42px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none;transition:transform .15s ease}
+.play .tri i::before{content:"";margin-left:3px;border-left:13px solid #05070b;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.play:hover .tri i{transform:scale(1.08)}
+.hero-media .play{aspect-ratio:9/16;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+
+/* sections */
+section{padding:64px 0}
+section + section{border-top:1px solid var(--line)}
+h2{font-family:"Celestial",serif;font-weight:400;font-size:clamp(28px,4.4vw,40px);letter-spacing:.08em;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 30px;max-width:44em}
+
+/* instrument cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{--acc:#7fd4ff;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  transition:border-color .15s ease, transform .15s ease}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.card .play{border:0;border-radius:0;aspect-ratio:4/5}
+.card .play img{object-position:50% 30%}
+.card .body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.card h3{margin:0;font-size:22px;letter-spacing:.02em}
+.card .kind{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.card p{margin:2px 0 10px;color:#c3cad8;font-size:15.5px}
+.card .meta{font-size:13.5px;color:var(--muted);margin-top:auto}
+.card .btn{margin-top:10px;width:100%}
+.soon{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border:1px dashed #33405a;border-radius:10px;color:var(--muted);font-size:15px}
+@media (max-width:620px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{flex-direction:row}
+  .card .play{width:38%;flex:none;aspect-ratio:auto;min-height:100%}
+  .card .play .tri span{display:none}
+  .card .play .tri{left:8px;bottom:8px}
+  .card .play .tri i{width:36px;height:36px}
+  .card .body{padding:14px}
+  .card h3{font-size:20px}
+  .card .btn{font-size:14.5px;padding:10px 8px}
+}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 26px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);font-weight:700;font-size:15px;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15.5px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.note h4{margin:0 0 6px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.note p,.note ul{margin:0;color:#c3cad8;font-size:15.5px}
+.note ul{padding-left:18px}
+.note li{margin:3px 0}
+
+/* follow */
+.follow{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.follow{grid-template-columns:1fr}}
+.follow .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.follow h3{margin:0 0 6px;font-size:20px}
+.follow p{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+form.signup{display:flex;flex-wrap:wrap;gap:10px}
+form.signup input{flex:1 1 220px;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid #33405a;background:#070a10;color:var(--text);font:inherit}
+form.signup small{flex-basis:100%;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
+footer .sp{margin-right:auto}
+
+/* player */
+dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.86)}
+dialog .frame{position:relative}
+dialog video{height:min(86vh,calc((100vw - 32px) * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:14px;background:#000}
+dialog .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid #33405a;background:#0b0f17;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="">
+    <a class="brand" href="#top">RUNE LABS</a>
+    <nav>
+      <a href="#instruments" class="hide-xs">Instruments</a>
+      <a href="#install" class="hide-s">Install</a>
+      <a href="#follow" class="hide-s">Follow</a>
+      <a data-link="github" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">RUNE Labs</p>
+      <h1>Free synths for electronic music.</h1>
+      <p class="sub">Acid, bass, pads and leads. Built by one developer and tuned by ear. Free for Linux today; Windows is on the way.</p>
+      <div class="cta">
+        <a class="btn" href="#instruments">Get the instruments</a>
+        <button class="btn ghost" type="button" data-play="all-six" data-title="All six instruments">Hear all six · 42 s</button>
+      </div>
+      <ul class="chips">
+        <li>Free</li><li>Linux x86-64</li><li>Standalone</li><li>Royalty-free for your music</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <button class="play" type="button" data-play="all-six" data-title="All six instruments" aria-label="Play: all six instruments, 42 seconds">
+        <img src="assets/all-six.jpg" alt="Six RUNE Labs instruments stacked: 707-X, HALCYON, TITAN and more" width="540" height="960">
+        <span class="tri"><i></i><span>Play · 42 s</span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<section id="instruments">
+  <div class="wrap">
+    <h2>The instruments</h2>
+    <p class="lede">Tap a picture to hear it. Each download is one instrument with its factory sounds.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install and play</h2>
+    <p class="lede">No installer and no account.</p>
+    <ol class="steps">
+      <li><b>Download</b><span>Pick an instrument above and save its archive.</span></li>
+      <li><b>Extract</b><span>Unpack the whole folder, then open the README.txt inside for what it needs.</span></li>
+      <li><b>Start</b><span>Launch the Start file in the extracted folder and play.</span></li>
+    </ol>
+    <div class="notes">
+      <div class="note">
+        <h4>What it runs on</h4>
+        <p>This preview targets Linux Mint 22 and Ubuntu 24.04 on x86-64, with Python 3.12 and GTK 3.</p>
+      </div>
+      <div class="note">
+        <h4>What you can do with it</h4>
+        <p>Every download includes the Rune Labs Freeware License. Use the instruments in personal or commercial music; the audio you make with them is yours, royalty-free.</p>
+      </div>
+      <div class="note">
+        <h4>In the works</h4>
+        <ul>
+          <li>Windows builds</li>
+          <li>CLAP and VST plug-ins</li>
+          <li>HALCYON and METEORITE</li>
+          <li>A rack that holds all of them in one place</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h4>Something not working?</h4>
+        <p>Tell me your distro and what happened: <a data-link="issues" href="#">open an issue on GitHub</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="wrap">
+    <h2>Stay close</h2>
+    <p class="lede">New instruments and updates are announced here first.</p>
+    <div class="follow">
+      <div class="box">
+        <h3>Get told when something new is out</h3>
+        <div id="signup"></div>
+      </div>
+      <div class="box">
+        <h3>Support RUNE Labs</h3>
+        <p>The instruments are free. If they end up in your tracks, this keeps them coming.</p>
+        <div class="row">
+          <a class="btn ghost" data-link="kofi" href="#">Ko-fi</a>
+          <a class="btn ghost" data-link="sponsors" href="#">GitHub Sponsors</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sp">© 2026 RUNE Labs</span>
+    <a data-link="github" href="#">GitHub</a>
+    <a data-link="instagram" href="#">Instagram</a>
+    <a data-link="kofi" href="#">Ko-fi</a>
+  </div>
+</footer>
+
+<dialog id="player" aria-label="Video player">
+  <div class="frame">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <video controls playsinline preload="none"></video>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   EVERYTHING YOU MIGHT CHANGE IS IN THIS BLOCK.
+   ============================================================ */
+const REPO = "https://github.com/Jyggalagg-design/Rune-Labs-Instruments";
+const RELEASE = REPO + "/releases/download/v0.1.0-preview.1/";
+
+const LINKS = {
+  github:    REPO,
+  releases:  REPO + "/releases",
+  issues:    REPO + "/issues",
+  sponsors:  "https://github.com/sponsors/Jyggalagg-design",
+  kofi:      "https://ko-fi.com/rune_labs",
+  instagram: "https://www.instagram.com/abstract.joker.0/reels/",
+  youtube:   "",   // paste your channel address to add a YouTube button
+  tiktok:    ""    // paste your TikTok address to add a TikTok button
+};
+
+/* Email sign-up. Leave "action" empty and the page shows follow buttons instead.
+   To switch the email box on, paste the form address your mailing-list service
+   gives you into "action", and the name it uses for the email field into "field". */
+const SIGNUP = { action: "", field: "email" };
+
+/* One entry per instrument. Set "file" to "" for one that is not out yet. */
+const INSTRUMENTS = [
+  { id:"707x",      name:"707-X",     kind:"Acid synthesizer",        acc:"#8dff3a",
+    line:"Classic, Modern and Void acid with a 16-step sequencer.",
+    build:"0.9.0 beta",  size:"2.7 MB",  secs:9,  file:"707-X-Linux-x86_64.tar.gz" },
+  { id:"titan",     name:"TITAN",     kind:"Bass synthesizer",        acc:"#ff8a3c",
+    line:"Driving bass with 12 performance macros.",
+    build:"0.7.0",       size:"3.3 MB",  secs:28, file:"TITAN-Linux-x86_64.tar.gz" },
+  { id:"kojira",    name:"KOJIRA",    kind:"Pad synthesizer",         acc:"#45e3d3",
+    line:"Wide strings, glassy chimes and progressive trance pads.",
+    build:"0.1.0",       size:"0.6 MB",  secs:31, file:"KOJIRA-Linux-x86_64.tar.gz" },
+  { id:"photon",    name:"PHOTON",    kind:"Lead synthesizer",        acc:"#7fd4ff",
+    line:"Expressive leads and a wavetable workshop.",
+    build:"2026.11.24",  size:"49 MB",   secs:7,  file:"PHOTON-Linux-x86_64.tar.gz" },
+  { id:"halcyon",   name:"HALCYON",   kind:"Trance and house piano",  acc:"#cfe0ff",
+    line:"Piano, synthesis and space in one instrument.",
+    build:"", size:"", secs:67, file:"" },
+  { id:"meteorite", name:"METEORITE", kind:"Riser and transition FX", acc:"#b9a7ff",
+    line:"Rising sweeps, falling sweeps and glass textures for build-ups.",
+    build:"", size:"", secs:16, file:"" }
+];
+/* ============================================================ */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("grid").innerHTML = INSTRUMENTS.map(i => `
+  <article class="card" style="--acc:${i.acc}">
+    <button class="play" type="button" data-play="${i.id}" data-title="${esc(i.name)}" aria-label="Play ${esc(i.name)} demo, ${i.secs} seconds">
+      <img src="assets/${i.id}.jpg" alt="${esc(i.name)}, ${esc(i.kind.toLowerCase())}" loading="lazy" width="540" height="960">
+      <span class="tri"><i></i><span>Hear it · ${i.secs} s</span></span>
+    </button>
+    <div class="body">
+      <span class="kind">${esc(i.kind)}</span>
+      <h3>${esc(i.name)}</h3>
+      <p>${esc(i.line)}</p>
+      ${i.file
+        ? `<span class="meta">Free · Linux · build ${esc(i.build)} · ${esc(i.size)}</span>
+           <a class="btn" href="${RELEASE + i.file}">Download for Linux</a>`
+        : `<span class="meta">Not out yet</span><span class="soon">Coming soon</span>`}
+    </div>
+  </article>`).join("");
+
+/* links */
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.remove();
+});
+
+/* follow box: email form if configured, otherwise real follow buttons */
+const box = document.getElementById("signup");
+if (SIGNUP.action) {
+  box.innerHTML = `
+    <p>One email when a new instrument or update is out. Nothing else.</p>
+    <form class="signup" method="post" target="_blank" action="${esc(SIGNUP.action)}">
+      <input type="email" name="${esc(SIGNUP.field)}" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+      <button class="btn" type="submit">Tell me</button>
+      <small>Unsubscribe any time.</small>
+    </form>`;
+} else {
+  const b = (key, label) => LINKS[key] ? `<a class="btn ghost" href="${LINKS[key]}" target="_blank" rel="noopener">${label}</a>` : "";
+  box.innerHTML = `
+    <p>On GitHub, press Watch, then Custom, then Releases, and you get an email for every new build. Or follow along where you already are.</p>
+    <div class="row">
+      <a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">Watch on GitHub</a>
+      ${b("kofi","Follow on Ko-fi")}${b("instagram","Instagram")}${b("youtube","YouTube")}${b("tiktok","TikTok")}
+    </div>`;
+}
+
+/* player */
+const dlg = document.getElementById("player"), vid = dlg.querySelector("video");
+function closePlayer(){ vid.pause(); vid.removeAttribute("src"); vid.load(); if (dlg.open) dlg.close(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-play]");
+  if (t) {
+    vid.src = "assets/" + t.dataset.play + ".mp4";
+    vid.poster = "assets/" + t.dataset.play + ".jpg";
+    dlg.setAttribute("aria-label", t.dataset.title + " demo");
+    dlg.showModal();
+    vid.play().catch(() => {});
+    return;
+  }
+  if (e.target === dlg || e.target.closest(".x")) closePlayer();
+});
+dlg.addEventListener("close", () => { vid.pause(); });
+dlg.addEventListener("cancel", () => { vid.pause(); });
+</script>
+</body>
+</html>
