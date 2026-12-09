@@ -1,122 +1,577 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Gabriel Alvarez builds AI workflows, offline developer tools, and software instruments at Rune Labs.">
-<meta name="theme-color" content="#172322">
-<title>Gabriel Alvarez · Rune Labs</title>
-<link rel="canonical" href="https://jyggalagg-design.github.io/Rune-Labs-Instruments/portfolio/">
-<link rel="icon" href="../assets/favicon.png">
-<style>
-:root{color-scheme:light;--ink:#172322;--deep:#263d35;--lime:#def493;--soft:#d9e5db;--paper:#f6f5ed;--white:#fffdf8;--muted:#485852;--line:#dadfd3;--moss:#42614a;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-body,h1,h2,h3,p,dl,dd,ul{margin:0}
-body{font-size:1rem;line-height:1.63;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
-a:hover{text-decoration-thickness:.15em}
-:focus-visible{outline:3px solid #5e8b52;outline-offset:3px}
-.wrap{width:min(calc(100% - 5rem),74rem);margin-inline:auto}
-.skip{position:fixed;z-index:10;top:.5rem;left:.5rem;padding:.65rem .9rem;background:var(--white);color:var(--ink);transform:translateY(-200%)}
-.skip:focus{transform:none}
-.top,.footer{background:var(--ink);color:var(--white)}
-.top{border-bottom:1px solid #3b4b43}
-.nav,.footer-grid{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.nav{min-height:4.35rem}
-.nav a{text-decoration:none}
-.brand{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap;font-size:.92rem;font-weight:750;letter-spacing:.16em}
-.mark{display:grid;gap:3px;width:1.5rem;padding:.1rem;transform:rotate(-27deg)}
-.mark i{height:3px;background:var(--lime);border-radius:2px}
-.mark i:first-child,.mark i:last-child{width:70%}
-.mark i:last-child{justify-self:end}
-nav{display:flex;flex-wrap:wrap;gap:clamp(.7rem,2.7vw,2rem)}
-nav a{color:var(--soft);font-weight:650;font-size:.94rem}
-nav a:hover{color:var(--lime)}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,var(--deep),transparent 54%),var(--ink);color:var(--white)}
-.hero::before{content:"";position:absolute;inset:0 0 0 43%;z-index:-1;background-image:linear-gradient(#d7e3d41c 1px,transparent 1px),linear-gradient(90deg,#d7e3d41c 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(112deg,transparent,#000)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(3.35rem,7vw,6.15rem)}
-.label{font-size:.875rem;line-height:1.35;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:var(--moss)}
-.hero .label{color:var(--lime)}
-h1{margin:1.1rem 0 1.55rem -.05em;font-size:clamp(4.2rem,8.25vw,7.9rem);font-weight:780;line-height:.89;letter-spacing:-.083em}
-h1 span{color:var(--lime)}
-.intro>p:not(.label){max-width:29rem;color:var(--soft);font-size:clamp(1.05rem,1.6vw,1.22rem)}
-.button{display:inline-flex;min-height:3rem;align-items:center;background:var(--lime);color:var(--ink);border-radius:.3rem;padding:.74rem 1.17rem;margin-top:1.6rem;font-weight:730;text-decoration:none}
-.button:hover{background:#eefcb9}
-.field{min-width:0;padding:clamp(.8rem,2.6vw,1.5rem);background:#fbfcf1;color:var(--ink);border:1px solid #f3f4ec;border-radius:.6rem;box-shadow:0 20px 54px #070e0c6b}
-.field header{margin:.15rem .1rem 1.05rem;display:flex;gap:.85rem;align-items:center}
-.indicator{width:.7rem;height:.7rem;border-radius:50%;background:#77a757;box-shadow:0 0 0 5px #e5ecd7;flex:none}
-.field h2{font-size:clamp(1.04rem,2vw,1.43rem);line-height:1.2;letter-spacing:-.044em}
-.field header p{margin-top:.25rem;font-size:.9rem;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;background:#e9eddf;border-radius:.32rem;margin-bottom:.8rem}
-.tabs button{min-height:2.72rem;border:0;border-radius:.18rem;padding:.36rem .16rem;background:transparent;color:#41524a;cursor:pointer;font:700 .9rem/1.24 Inter,system-ui,sans-serif}
-.tabs button:hover{background:#f6f8f0}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#f6faed}
-.paper{min-height:16rem;padding:clamp(.85rem,2.4vw,1.35rem);border:1px solid #d7dfd1;border-radius:.3rem;background:white}
-.paper p{font-size:.88rem;color:var(--moss);font-weight:700}
-.paper h3{font-size:clamp(1.32rem,2.6vw,1.9rem);letter-spacing:-.045em;line-height:1.2;margin:.28rem 0 .78rem}
-.paper ul{list-style:none;padding:0}
-.paper li{display:flex;align-items:baseline;gap:.58rem;padding:.43rem 0;border-top:1px solid #e8ece5;font-size:.95rem;line-height:1.38}
-.paper li::before{content:"";width:.44rem;height:.44rem;flex:none;background:#91a570;border-radius:1px}
-.work{padding-block:clamp(3.3rem,6vw,6rem)}
-.section-title, .community h2{font-size:clamp(2.35rem,5.4vw,4.5rem);font-weight:755;letter-spacing:-.067em;line-height:1.02;margin:.45rem 0 1.4rem}
-.case{display:grid;grid-template-columns:1fr 1.16fr;gap:clamp(1.3rem,5vw,4.5rem);padding:clamp(1.22rem,3.5vw,2.8rem);background:var(--white);border:1px solid var(--line);border-left:.28rem solid #85a963;border-radius:.43rem}
-.case h3{font-size:clamp(1.88rem,3.85vw,3.35rem);font-weight:745;letter-spacing:-.062em;line-height:1.04;margin:.48rem 0 .7rem}
-.case p:not(.label),.case dd,.project p:not(.label){color:var(--muted)}
-dt{font-weight:750;margin-bottom:.15rem}
-.case dl>div+div{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.8rem}
-.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
-.project{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:.43rem;background:var(--white)}
-.project-body{display:flex;flex-direction:column;flex:1;padding:1.25rem}
-.project h3{font-size:clamp(1.36rem,2.25vw,1.93rem);line-height:1.16;letter-spacing:-.045em;margin:.28rem 0 .55rem}
-.project-body>p:not(.label){margin-bottom:1rem}
-.project-body>a{width:fit-content;margin-top:auto;color:#345a42;font-weight:720}
-.art{min-height:12.8rem}
-.trace{background:#263531;color:#ebf4ec;padding:1.1rem 1.28rem;font: .92rem/1.5 ui-monospace,Consolas,monospace}
-.trace>p:not(.label){color:#c9dcc9;margin-bottom:.75rem}
-.trace .row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.46rem 0;border-top:1px solid #475c51}
-.trace strong{color:#d7f294}
-.trace .warn{color:#ffd0a1}
-.demo{display:grid;place-items:center;background:#182c2e;overflow:hidden}
-.demo video{display:block;width:100%;height:12.8rem;object-fit:contain}
-.jam{position:relative;isolation:isolate;display:grid;align-items:end;background:#dbecd0;color:#204331;overflow:hidden;padding:1.18rem 1.43rem}
-.jam::before{content:"";position:absolute;inset:-52% -83% -76% 0;z-index:-1;transform:perspective(14rem) rotateX(36deg) rotateZ(-22deg);background-image:linear-gradient(#51856270 1px,transparent 1px),linear-gradient(90deg,#51856270 1px,transparent 1px);background-size:1.4rem 1.4rem;mask-image:linear-gradient(135deg,transparent 20%,#000 64%)}
-.jam>p:not(.label){color:#204331;font-weight:720}
-.jam strong,.jam span{display:block}
-.jam strong{font-size:5.5rem;line-height:.91;letter-spacing:-.1em}
-.jam span{margin-top:.43rem}
-.community{background:#e5eadb;padding-block:clamp(2.65rem,6vw,5.2rem)}
-.community-grid{display:grid;grid-template-columns:1fr .88fr;align-items:center;gap:clamp(1.2rem,5vw,4.8rem)}
-.community h2{font-size:clamp(2rem,4.55vw,3.72rem);margin-bottom:0}
-.community div>p:not(.label){color:#344638;font-size:clamp(1rem,1.5vw,1.14rem)}
-.community p+p{margin-top:.75rem}
-.footer{padding-block:2.45rem}
-.footer h2{font-size:1.3rem;letter-spacing:-.035em}
-.email{color:var(--lime);overflow-wrap:anywhere}
-.top :focus-visible,.intro :focus-visible,.footer :focus-visible{outline-color:var(--lime)}
-@media(max-width:58rem){.wrap{width:min(calc(100% - 3.2rem),74rem)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:45rem){.hero-grid,.case,.projects,.community-grid{grid-template-columns:1fr}.hero-grid{gap:2.2rem}.hero::before{inset:30% 0 0}.intro h1{font-size:clamp(3.2rem,10.35vw,5.75rem);line-height:.94}.intro h1 br{display:none}.footer-grid{flex-wrap:wrap}}
-@media(max-width:25rem){.wrap{width:calc(100% - 1.75rem)}.nav{gap:.45rem}.brand{letter-spacing:.09em;gap:.35rem}.nav nav{gap:.57rem}.nav nav a{font-size:.87rem}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14221e">
+  <meta name="description" content="Gabriel Alvarez’s Rune Labs portfolio. GameMorph:PS2IFY, DOOMIFY, software instruments, original games, and tools for developers and small businesses.">
+  <meta property="og:title" content="Gabriel Alvarez · Rune Labs Portfolio">
+  <meta property="og:description" content="Browse 54 projects across 3D compilers, instruments, games, and software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jyggalagg-design.github.io/Rune-Labs-Instruments/portfolio/">
+  <meta property="og:image" content="https://jyggalagg-design.github.io/Rune-Labs-Instruments/portfolio/geometry-study.webp">
+  <link rel="canonical" href="https://jyggalagg-design.github.io/Rune-Labs-Instruments/portfolio/">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+  <title>Gabriel Alvarez · Rune Labs Portfolio</title>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="#main" aria-label="Rune Labs home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>RUNE LABS</a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#community">Community</a><a href="#contact">Contact</a></nav>
-  </div>
-</header>
-<main id="main">
-  <section class="hero" aria-labelledby="title">
-    <div class="wrap hero-grid">
-      <div class="intro">
-        <p class="label">Software developer &amp; tradesperson</p>
-        <h1 id="title">Gabriel<br> Alvarez<span>.</span></h1>
-        <p>I work in my family’s painting business and build software at Rune Labs. My work includes small-business workflows, AI testing tools, and software instruments.</p>
-        <a class="button" href="#work">Explore selected work</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="Rune Labs portfolio home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Rune Labs</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#featured">Featured</a>
+        <a href="#work">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-grid">
+        <div class="hero-intro">
+          <p class="eyebrow">Rune Labs portfolio</p>
+          <h1 id="page-title">Gabriel<br> Alvarez<span>.</span></h1>
+          <p>I build 3D art compilers, software instruments, games, and tools for developers and small businesses.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#work">Browse 54 projects</a><a class="button button-quiet" href="#instruments" data-catalog-jump>Explore instruments</a></div>
+        </div>
+        <figure class="hero-figure">
+          <img src="geometry-study.webp" alt="Illustrated low-polygon stone arch and steps, with the edges of its triangular faces visible" width="1120" height="760" fetchpriority="high">
+          <figcaption><a href="#ps2ify-feature">GameMorph:PS2IFY</a><span>Illustrative geometry study</span></figcaption>
+        </figure>
       </div>
-      <section class="field" aria-labelledby="field-title">
+    </section>
+
+    <section class="wrap featured section" id="featured" aria-labelledby="featured-title">
+      <h2 id="featured-title" class="section-title">Featured projects</h2>
+      <div class="feature-grid">
+        <article class="feature feature-graphics" id="ps2ify-feature">
+          <span class="stage stage-prototype">Prototype</span>
+          <h3>GameMorph:PS2IFY</h3>
+          <p>A 3D asset compiler for a consistent PlayStation 2-era art style. I work on the mesh, texture, and material pipeline and the Studio interface used to preview the results.</p>
+          <div class="process" aria-label="Compiler workflow"><span>Source assets</span><span>Geometry &amp; materials</span><span>Studio preview</span></div>
+          <a class="feature-link" href="#graphics" data-catalog-jump>See graphics and game tools</a>
+        </article>
+        <article class="feature feature-audio">
+          <div class="feature-audio-body">
+            <span class="stage stage-public-preview">Public preview</span>
+            <h3>Rune Labs Instruments</h3>
+            <p>Acid basslines, leads, pads, and performance synths. Hear the 707-X and explore the other instruments, including four with public downloads.</p>
+            <div class="feature-actions">
+              <a class="feature-play" href="../assets/707x.mp4" data-media="video" data-title="707-X sequencer demo" data-poster="../assets/707x.jpg" aria-label="707-X sequencer demo"><i class="play-icon" aria-hidden="true"></i> Hear the 707-X</a>
+              <a class="feature-link" href="#instruments" data-catalog-jump>See all instruments</a>
+            </div>
+          </div>
+          <a class="feature-cover" href="../assets/all-six.mp4" data-media="video" data-title="Rune Labs instrument showcase" data-poster="../assets/all-six.jpg" aria-label="Rune Labs instrument showcase"><img src="../assets/all-six.jpg" width="540" height="960" alt="A stack of Rune Labs instrument interfaces" loading="lazy" decoding="async"><span class="showcase-label"><i class="play-icon" aria-hidden="true"></i> Showcase</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap catalog section" id="work" aria-labelledby="catalog-title">
+      <header class="catalog-heading">
+        <h2 class="section-title" id="catalog-title">Project catalog</h2>
+        <p id="results-count" aria-live="polite" aria-atomic="true">54 projects</p>
+      </header>
+      <div class="filters" id="catalog-filters" hidden>
+        <div class="filter-inputs">
+          <label class="search-label" for="project-search">Search projects
+            <span class="search-field"><i class="search-icon" aria-hidden="true"></i><input id="project-search" type="search" placeholder="Try PS2IFY, synth, or Android" autocomplete="off"></span>
+          </label>
+          <label class="stage-filter" for="stage-filter">Stage
+            <select id="stage-filter">
+              <option value="">All stages</option>
+              <option value="prototype">Prototype</option>
+              <option value="research">Research</option>
+              <option value="public-preview">Public preview</option>
+              <option value="demo">Demo</option>
+              <option value="in-development">In development</option>
+              <option value="design">Design</option>
+              <option value="community-event">Community event</option>
+              <option value="released">Released</option>
+              <option value="case-study">Case study</option>
+            </select>
+          </label>
+        </div>
+        <div class="category-filters" role="group" aria-label="Project categories">
+          <button type="button" data-category="" aria-pressed="true">All projects</button>
+          <button type="button" data-category="graphics" aria-pressed="false">Graphics &amp; game tools</button>
+          <button type="button" data-category="instruments" aria-pressed="false">Instruments</button>
+          <button type="button" data-category="audio" aria-pressed="false">Audio systems &amp; research</button>
+          <button type="button" data-category="games" aria-pressed="false">Games &amp; community</button>
+          <button type="button" data-category="software" aria-pressed="false">Software &amp; AI</button>
+          <button type="button" data-category="business" aria-pressed="false">Business workflows</button>
+        </div>
+      </div>
+      <div class="no-results" id="no-results" hidden><h3>No projects match</h3><p>Try a different search or reset the filters.</p><button type="button" class="button reset-filters" id="reset-filters">Reset filters</button></div>
+    <section class="project-group" id="graphics" aria-labelledby="graphics-heading">
+      <div class="group-heading"><h3 id="graphics-heading">Graphics &amp; game tools</h3><span class="group-count" data-group-count>7</span></div>
+      <div class="project-grid">
+        <article class="project" id="ps2ify" data-project data-stage="prototype" data-keywords="PS2IFY PS2-HD GLB asset conversion native compiler">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>GameMorph:PS2IFY</h4>
+            <p>A deterministic compiler for PlayStation 2-era 3D art. It processes geometry, UVs, materials, and textures into assets that fit a consistent retro style.</p>
+          </div>
+        </article>
+        <article class="project" id="ps2ify-studio" data-project data-stage="prototype" data-keywords="PROTOPS2IFY visual studio GUI preview workflow">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>PS2IFY Studio</h4>
+            <p>A desktop-style workspace for inspecting source assets, running the compiler, and comparing previews during iteration.</p>
+          </div>
+        </article>
+        <article class="project" id="doomify" data-project data-stage="prototype" data-keywords="sprite compiler rotations Unity Unreal Godot">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>DOOMIFY</h4>
+            <p>A 3D-to-sprite compiler for game engines. It packages directional views into sprite sheets with atlas metadata and pivots.</p>
+          </div>
+        </article>
+        <article class="project" id="rune-ultra-mod" data-project data-stage="prototype" data-keywords="RUM mod manager Morrowind Skyrim SE">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>RUNE Ultra Mod</h4>
+            <p>A desktop diagnostic and repair tool for modded game installations. Its early targets include OpenMW and Skyrim Special Edition.</p>
+          </div>
+        </article>
+        <article class="project" id="world-forge" data-project data-stage="research" data-keywords="procedural design level generation">
+          <div class="project-content">
+            <span class="stage stage-research">Research</span>
+            <h4>World Forge</h4>
+            <p>Procedural world-building experiments around zone composition, traversable layouts, and consistent scene materials.</p>
+          </div>
+        </article>
+        <article class="project" id="vigil-asset-foundry" data-project data-stage="prototype" data-keywords="Blender GLB Unreal asset pipeline The Vigil of the Hollow Moon">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>Vigil Asset Foundry</h4>
+            <p>An asset production workspace that tracks 3D models from generation and Blender cleanup through PS2IFY and Unreal import.</p>
+          </div>
+        </article>
+        <article class="project" id="rocm-3d" data-project data-stage="research" data-keywords="ROCm TripoSG MVPainter AMD 3D generation texture painting">
+          <div class="project-content">
+            <span class="stage stage-research">Research</span>
+            <h4>TripoSG &amp; MV-Painter on ROCm</h4>
+            <p>AMD GPU compatibility work for existing open-source tools that generate 3D geometry and paint textures. The work focuses on running the pipeline locally.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="project-group" id="instruments" aria-labelledby="instruments-heading">
+      <div class="group-heading"><h3 id="instruments-heading">Instruments</h3><span class="group-count" data-group-count>19</span></div>
+      <div class="project-grid">
+        <article class="project has-media" id="707-x" data-project data-stage="public-preview" data-keywords="707x acid sequencer standalone">
+          <a class="card-image" href="../assets/707x.mp4" data-media="video" data-title="707-X sequencer demo" data-poster="../assets/707x.jpg" aria-label="707-X sequencer demo"><img src="../assets/707x.jpg" loading="lazy" decoding="async" alt=""><span class="watch"><i class="play-icon" aria-hidden="true"></i> Watch demo</span></a>
+          <div class="project-content">
+            <span class="stage stage-public-preview">Public preview</span>
+            <h4>707-X</h4>
+            <p>A 16-step acid bass synth with accent, slide, and several voicing modes for sequenced basslines.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments/releases/download/v0.1.0-preview.1/707-X-Linux-x86_64.tar.gz">Download Linux</a>
+            </div>
+          </div>
+        </article>
+        <article class="project has-media" id="titan" data-project data-stage="public-preview" data-keywords="sub bass dubstep performance macros">
+          <a class="card-image" href="../assets/titan.mp4" data-media="video" data-title="TITAN bass synth demo" data-poster="../assets/titan.jpg" aria-label="TITAN bass synth demo"><img src="../assets/titan.jpg" loading="lazy" decoding="async" alt=""><span class="watch"><i class="play-icon" aria-hidden="true"></i> Watch demo</span></a>
+          <div class="project-content">
+            <span class="stage stage-public-preview">Public preview</span>
+            <h4>TITAN</h4>
+            <p>A bass synth for thick electronic low end, with factory sounds and performance macros. Preview builds are available for Linux and Windows.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments/releases/download/v0.1.0-preview.1/TITAN-Linux-x86_64.tar.gz">Download Linux</a>
+              <a class="project-action" href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments/releases/download/v0.1.0-preview.1/TITAN-Windows-x64.zip">Download Windows</a>
+            </div>
+          </div>
+        </article>
+        <article class="project has-media" id="photon" data-project data-stage="public-preview" data-keywords="PHOTON SUPERNOVA supersaw wavetable">
+          <a class="card-image" href="../assets/photon.mp4" data-media="video" data-title="PHOTON lead synth demo" data-poster="../assets/photon.jpg" aria-label="PHOTON lead synth demo"><img src="../assets/photon.jpg" loading="lazy" decoding="async" alt=""><span class="watch"><i class="play-icon" aria-hidden="true"></i> Watch demo</span></a>
+          <div class="project-content">
+            <span class="stage stage-public-preview">Public preview</span>
+            <h4>PHOTON / SUPERNOVA</h4>
+            <p>A lead and wavetable synth for expressive trance and electronic sounds. SUPERNOVA is its deeper engine development line.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments/releases/download/v0.1.0-preview.1/PHOTON-Linux-x86_64.tar.gz">Download Linux</a>
+            </div>
+          </div>
+        </article>
+        <article class="project has-media" id="kojira" data-project data-stage="public-preview" data-keywords="pad strings soundscape">
+          <a class="card-image" href="../assets/kojira.mp4" data-media="video" data-title="KOJIRA pad synth demo" data-poster="../assets/kojira.jpg" aria-label="KOJIRA pad synth demo"><img src="../assets/kojira.jpg" loading="lazy" decoding="async" alt=""><span class="watch"><i class="play-icon" aria-hidden="true"></i> Watch demo</span></a>
+          <div class="project-content">
+            <span class="stage stage-public-preview">Public preview</span>
+            <h4>KOJIRA</h4>
+            <p>A pad synth for wide strings, glassy chimes, and evolving textures.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments/releases/download/v0.1.0-preview.1/KOJIRA-Linux-x86_64.tar.gz">Download Linux</a>
+            </div>
+          </div>
+        </article>
+        <article class="project has-media" id="halcyon-piano" data-project data-stage="demo" data-keywords="Halcyon piano house trance">
+          <a class="card-image" href="../assets/halcyon.mp4" data-media="video" data-title="HALCYON piano demo" data-poster="../assets/halcyon.jpg" aria-label="HALCYON piano demo"><img src="../assets/halcyon.jpg" loading="lazy" decoding="async" alt=""><span class="watch"><i class="play-icon" aria-hidden="true"></i> Watch demo</span></a>
+          <div class="project-content">
+            <span class="stage stage-demo">Demo</span>
+            <h4>HALCYON Piano</h4>
+            <p>A trance and house piano instrument with synthesis and spatial effects.</p>
+          </div>
+        </article>
+        <article class="project has-media" id="meteorite" data-project data-stage="demo" data-keywords="FX riser sweep transition">
+          <a class="card-image" href="../assets/meteorite.mp4" data-media="video" data-title="METEORITE transition FX demo" data-poster="../assets/meteorite.jpg" aria-label="METEORITE transition FX demo"><img src="../assets/meteorite.jpg" loading="lazy" decoding="async" alt=""><span class="watch"><i class="play-icon" aria-hidden="true"></i> Watch demo</span></a>
+          <div class="project-content">
+            <span class="stage stage-demo">Demo</span>
+            <h4>METEORITE</h4>
+            <p>A transition-effects instrument for risers, falling sweeps, and glass textures.</p>
+          </div>
+        </article>
+        <article class="project" id="pjanoo" data-project data-stage="in-development" data-keywords="piano PJANOO trance house">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>PJANOO</h4>
+            <p>A piano project focused on expressive trance and house parts.</p>
+          </div>
+        </article>
+        <article class="project" id="rhythm-engine" data-project data-stage="prototype" data-keywords="RHYTHM ENGINE drums rhythm machine kicks">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>Rhythm Engine</h4>
+            <p>A drum and rhythm engine with kick sounds developed for the Rune Labs instrument lineup.</p>
+          </div>
+        </article>
+        <article class="project" id="the-pit" data-project data-stage="in-development" data-keywords="THE PIT synth">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>The Pit</h4>
+            <p>An electronic instrument project in the Rune Labs audio lineup.</p>
+          </div>
+        </article>
+        <article class="project" id="true-heritage" data-project data-stage="prototype" data-keywords="HERITAGE organ AFTERHOURS HORIZON THE BOUNCE">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>TRUE HERITAGE</h4>
+            <p>A standalone organ with performance controls and a set of preserved and refined organ sounds.</p>
+          </div>
+        </article>
+        <article class="project" id="glass-throat" data-project data-stage="in-development" data-keywords="GLASS THROAT synth">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>GLASS THROAT</h4>
+            <p>A synth project in the Rune Labs instrument lineup.</p>
+          </div>
+        </article>
+        <article class="project" id="nebula" data-project data-stage="in-development" data-keywords="NEBULA synth oscillator">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>NEBULA</h4>
+            <p>A synth project explored alongside PHOTON. It is also part of the sound design for Rune Tactics.</p>
+          </div>
+        </article>
+        <article class="project" id="dubstep-bass" data-project data-stage="in-development" data-keywords="DUBSTEP BASS synth">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>Dubstep Bass</h4>
+            <p>A bass instrument project for dubstep sound design.</p>
+          </div>
+        </article>
+        <article class="project" id="riser-sfx" data-project data-stage="research" data-keywords="riser sound effects sweep">
+          <div class="project-content">
+            <span class="stage stage-research">Research</span>
+            <h4>Riser SFX</h4>
+            <p>Sound design studies for transitions, builds, and drops.</p>
+          </div>
+        </article>
+        <article class="project" id="halcyon-supersaw" data-project data-stage="prototype" data-keywords="HALCYON supersaw trance saw">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>HALCYON Supersaw</h4>
+            <p>A standalone supersaw with performance macros, MIDI input, and original and refined factory presets.</p>
+          </div>
+        </article>
+        <article class="project" id="lekkar" data-project data-stage="prototype" data-keywords="Lekkar rave stabs Rust WebAssembly">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>LEKKAR</h4>
+            <p>A Rust supersaw engine for gated rave chords, with tempo-synced shaping and stereo control. It can render offline and run in a browser build.</p>
+          </div>
+        </article>
+        <article class="project" id="general-synth" data-project data-stage="prototype" data-keywords="General Synth Trance Guitar Pluck">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>General Synth</h4>
+            <p>An instrument in the rack with a playable Trance Guitar Pluck sound and the full standalone editor.</p>
+          </div>
+        </article>
+        <article class="project" id="pulse" data-project data-stage="design" data-keywords="trance-super-bass pulse">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>PULSE</h4>
+            <p>A proposed trance bass instrument for the TRANSCENDENCE system.</p>
+          </div>
+        </article>
+        <article class="project" id="transcendence-strings" data-project data-stage="design" data-keywords="strings orchestral instrument">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>TRANSCENDENCE Strings</h4>
+            <p>An interface and sound design concept for a dedicated strings instrument.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="project-group" id="audio" aria-labelledby="audio-heading">
+      <div class="group-heading"><h3 id="audio-heading">Audio systems &amp; research</h3><span class="group-count" data-group-count>9</span></div>
+      <div class="project-grid">
+        <article class="project" id="transcendence" data-project data-stage="in-development" data-keywords="TRANSCENDENCE Studio design DAW kernel audio platform">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>TRANSCENDENCE</h4>
+            <p>A modular audio system for instruments, sequencers, and effects, with a common real-time host and a studio workflow.</p>
+          </div>
+        </article>
+        <article class="project" id="titanium-rack" data-project data-stage="prototype" data-keywords="RUNE Instrument Rack pedals patch cables modular">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>Titanium Instrument Rack</h4>
+            <p>A rack for playing and patching Rune Labs instruments together. The development build includes cable routing, MIDI input, and access to the original instrument editors.</p>
+          </div>
+        </article>
+        <article class="project" id="707-x-pocket" data-project data-stage="prototype" data-keywords="707x Android browser mobile pocket">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>707-X Pocket</h4>
+            <p>A phone-friendly edition of the acid sequencer, explored as a portable pattern maker and bass instrument.</p>
+          </div>
+        </article>
+        <article class="project" id="future-lab" data-project data-stage="research" data-keywords="2077 Frontier DSP acid 25 103 wavs">
+          <div class="project-content">
+            <span class="stage stage-research">Research</span>
+            <h4>707-X Future Lab</h4>
+            <p>Experimental oscillator, filter, and nonlinear DSP studies with 25 upgrade designs and a listening matrix of 103 renders.</p>
+            <div class="project-actions">
+              <a class="project-action" href="707x-research-audition.mp3" data-media="audio" data-title="707-X stock and experimental DSP audition">Hear the stock and experimental comparison</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="acid-instinct" data-project data-stage="design" data-keywords="AI smart modulator Motion seed Catch That">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>ACID INSTINCT</h4>
+            <p>A phrase-aware modulation design for the 707-X. Coil, Snap, and Drift shape timbre around held notes, slides, and accents.</p>
+          </div>
+        </article>
+        <article class="project" id="vanta" data-project data-stage="design" data-keywords="VANTA VR modal synthesis 3D instrument physical modeling">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>VANTA · The Living Resonator</h4>
+            <p>A spatial instrument concept built around resonant objects you can reshape, excite, and listen to in three dimensions.</p>
+          </div>
+        </article>
+        <article class="project" id="audio-ekg" data-project data-stage="prototype" data-keywords="Rune-audio-ekg analyzer sonics patch generator">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>Rune Audio EKG</h4>
+            <p>An audio analysis and synthesis experiment. It turns measured sound properties into parameters for original playable patches.</p>
+          </div>
+        </article>
+        <article class="project" id="neural-occupation" data-project data-stage="demo" data-keywords="techno acid track sequence">
+          <div class="project-content">
+            <span class="stage stage-demo">Demo</span>
+            <h4>Neural Occupation</h4>
+            <p>An editable 155 BPM techno study built around the 707-X.</p>
+          </div>
+        </article>
+        <article class="project" id="halcyon-memories" data-project data-stage="demo" data-keywords="Halcyon Memories MIDI piano guitar track">
+          <div class="project-content">
+            <span class="stage stage-demo">Demo</span>
+            <h4>Halcyon Memories</h4>
+            <p>A composition study with editable piano and guitar parts from the Rune Labs instruments.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="project-group" id="games" aria-labelledby="games-heading">
+      <div class="group-heading"><h3 id="games-heading">Games &amp; community</h3><span class="group-count" data-group-count>6</span></div>
+      <div class="project-grid">
+        <article class="project" id="obsidian-sunrise" data-project data-stage="in-development" data-keywords="Obsidian game Unreal RPG">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>Obsidian Sunrise</h4>
+            <p>An original cyberpunk occult immersive sim with stealth, negotiation, and a base that develops between missions.</p>
+          </div>
+        </article>
+        <article class="project" id="hearthgate" data-project data-stage="design" data-keywords="Hearthgate Hollow Bell ARPG dungeon goblin castle">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>Hearthgate: The Hollow Bell</h4>
+            <p>An isometric dark-fantasy action RPG. Its design centers on deliberate fights, loot that changes tactics, and a castle refuge rebuilt between expeditions.</p>
+          </div>
+        </article>
+        <article class="project" id="rune-tactics" data-project data-stage="design" data-keywords="RUNE TACTICS Acid Ash Unreal tactical RPG">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>Rune Tactics: Acid &amp; Ash</h4>
+            <p>A rhythm-driven tactical RPG concept that connects turn-based combat with sounds from the 707-X, PHOTON, and NEBULA.</p>
+          </div>
+        </article>
+        <article class="project" id="runebyte" data-project data-stage="in-development" data-keywords="RUNE BYTE Godot RPG game chamba">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>Runebyte</h4>
+            <p>A 2D party RPG project about exploration and turn-based battles, with Chamba as a companion.</p>
+          </div>
+        </article>
+        <article class="project" id="vigil-hollow-moon" data-project data-stage="in-development" data-keywords="Vigil The Hollow Moon retro atmospheric level">
+          <div class="project-content">
+            <span class="stage stage-in-development">In development</span>
+            <h4>The Vigil of the Hollow Moon</h4>
+            <p>A retro-styled game and scene project that informed the Vigil asset pipeline and PS2IFY production tests.</p>
+          </div>
+        </article>
+        <article class="project" id="lost-ps2-jam" data-project data-stage="community-event" data-keywords="jam itch.io community Yager">
+          <div class="project-content">
+            <span class="stage stage-community-event">Community event</span>
+            <h4>The Lost PS2 Jam</h4>
+            <p>A free indie game jam I hosted for original games inspired by the PlayStation 2 era. It received 14 submissions.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://itch.io/jam/the-lost-ps2-jam">See the submissions</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="project-group" id="software" aria-labelledby="software-heading">
+      <div class="group-heading"><h3 id="software-heading">Software &amp; AI</h3><span class="group-count" data-group-count>10</span></div>
+      <div class="project-grid">
+        <article class="project" id="promptdiff" data-project data-stage="released" data-keywords="RUNE PromptDiff and Regression Guard JSON LLM evaluation">
+          <div class="project-content">
+            <span class="stage stage-released">Released</span>
+            <h4>RUNE PromptDiff</h4>
+            <p>An offline Python tool for checking recorded AI answers, JSON, and tool calls when prompts or models change.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://rune-labs.itch.io/promptdiff">View release</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="indieloc" data-project data-stage="released" data-keywords="IndieLoc QA translation localization Godot">
+          <div class="project-content">
+            <span class="stage stage-released">Released</span>
+            <h4>IndieLoc QA</h4>
+            <p>Offline localization checks and translation-preserving sync drafts for Godot CSV exports.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://rune-labs.itch.io/indieloc-qa">View release</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="game-release-toolkit" data-project data-stage="released" data-keywords="RUNE Game Release Toolkit packaging verification">
+          <div class="project-content">
+            <span class="stage stage-released">Released</span>
+            <h4>RUNE Game Release Toolkit</h4>
+            <p>A local toolkit for checking game ZIPs, localization CSVs, and PNG assets before release.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://rune-labs.itch.io/rune-game-release-toolkit">View release</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="export-check" data-project data-stage="released" data-keywords="RUNE Export Check CSV diff command line">
+          <div class="project-content">
+            <span class="stage stage-released">Released</span>
+            <h4>RUNE Export Check</h4>
+            <p>A local tool that compares two CSV exports by ID and reports added, removed, and changed records.</p>
+            <div class="project-actions">
+              <a class="project-action" href="https://rune-labs.itch.io/rune-export-check">View release</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="rune-ai-sidecar" data-project data-stage="prototype" data-keywords="Ollama CLI wrapper LLM provider">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>RUNE AI Sidecar</h4>
+            <p>A local model integration for command-line tools. It can explain results and propose next steps while the host validates and applies changes.</p>
+          </div>
+        </article>
+        <article class="project" id="rune-chain" data-project data-stage="design" data-keywords="AI adapter cognition provider orchestration">
+          <div class="project-content">
+            <span class="stage stage-design">Design</span>
+            <h4>RUNE Chain</h4>
+            <p>An integration design for connecting deterministic software to different AI providers while keeping the host in charge of validation.</p>
+          </div>
+        </article>
+        <article class="project" id="quantum-graph" data-project data-stage="research" data-keywords="Quantum Graph RQG provenance reasoning">
+          <div class="project-content">
+            <span class="stage stage-research">Research</span>
+            <h4>RUNE Quantum Graph</h4>
+            <p>A reasoning-system prototype that keeps track of evidence, assumptions, dependencies, and changes over time.</p>
+          </div>
+        </article>
+        <article class="project" id="retropad" data-project data-stage="prototype" data-keywords="RetroPad RUNE Controller Android LAN SDL2">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>RUNE RetroPad</h4>
+            <p>An Android controller and a Linux receiver that send gamepad inputs over local Wi-Fi.</p>
+          </div>
+        </article>
+        <article class="project" id="pocket-mouse" data-project data-stage="prototype" data-keywords="Pocket Mouse LAN mobile controller">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>RUNE Pocket Mouse</h4>
+            <p>An Android trackpad and keyboard for a Linux PC, with a live desktop preview and local-network discovery.</p>
+          </div>
+        </article>
+        <article class="project" id="briarbrook" data-project data-stage="prototype" data-keywords="Briarbrook dice roller RPG">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>Briarbrook Table Dice</h4>
+            <p>A phone-friendly dice roller for a family tabletop adventure.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="project-group" id="business" aria-labelledby="business-heading">
+      <div class="group-heading"><h3 id="business-heading">Business workflows</h3><span class="group-count" data-group-count>3</span></div>
+      <div class="project-grid">
+        <article class="project" id="relaydesk" data-project data-stage="prototype" data-keywords="Relaydesk client intake service workflow">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>Relaydesk</h4>
+            <p>A demo that turns service-business inquiries into organized intake records and lets a team draft a follow-up.</p>
+          </div>
+        </article>
+        <article class="project" id="quote-sprint" data-project data-stage="prototype" data-keywords="RUNE Quote Sprint mobile detailers booking">
+          <div class="project-content">
+            <span class="stage stage-prototype">Prototype</span>
+            <h4>RUNE Quote Sprint</h4>
+            <p>A quote-page and intake demo designed around the jobs independent mobile detailers need to price.</p>
+          </div>
+        </article>
+        <article class="project" id="painting-estimate" data-project data-stage="case-study" data-keywords="RASZ painting OpenWorks AI bid Loveland">
+          <div class="project-content">
+            <span class="stage stage-case-study">Case study</span>
+            <h4>AI-assisted painting estimates</h4>
+            <p>A real estimating workflow from my family’s painting business. ChatGPT helped structure the scope and payment terms, and the crew checked the details against the job.</p>
+            <div class="project-actions">
+              <a class="project-action" href="#estimate-case">Read the case study</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    </section>
+
+    <section class="case-section section" id="estimate-case" aria-labelledby="estimate-case-heading">
+      <div class="wrap">
+        <h2 class="section-title" id="estimate-case-heading">A workflow from the field</h2>
+        <div class="case-grid">
+          <article class="case" aria-labelledby="estimate-title">
+      <div>
+        <p class="label">Small business · AI-assisted estimating</p>
+        <h3 id="estimate-title">A clearer bid for a painting job.</h3>
+        <p>Our family painting crew needed a concise estimate for a new-construction interior. The details about drywall, pre-primed trim, scaffolding, and payment milestones had to agree across the document.</p>
+      </div>
+      <dl>
+        <div><dt>What I did</dt><dd>I used ChatGPT to organize the job details into scope, materials, exclusions, and payment terms. I checked the draft against the job requirements and corrected the scope for factory-primed trim.</dd></div>
+        <div><dt>What changed</dt><dd>I had a one-page estimate with clear scope, a payment schedule, and a list of details for the site walkthrough. I can use the same drafting and review process on the next bid.</dd></div>
+      </dl>
+    </article>
+          <section class="field" aria-labelledby="field-title">
         <header><span class="indicator" aria-hidden="true"></span><div><h2 id="field-title">An estimate, from notes to review</h2><p>Walkthrough with sample details</p></div></header>
         <div class="tabs" role="tablist" aria-label="Estimate walkthrough">
           <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="true">Job notes</button>
@@ -136,100 +591,35 @@ dt{font-weight:750;margin-bottom:.15rem}
           <ul><li>Confirm which trim comes primed.</li><li>Check access, quantities, and finish details.</li><li>Review exclusions with the builder.</li><li>Check payment milestones against the total.</li></ul>
         </div>
       </section>
-    </div>
-  </section>
-
-  <section class="wrap work" id="work" aria-labelledby="work-title">
-    <h2 class="section-title" id="work-title">Selected work</h2>
-    <article class="case" aria-labelledby="estimate-title">
-      <div>
-        <p class="label">Small business · AI-assisted estimating</p>
-        <h3 id="estimate-title">A clearer bid for a painting job.</h3>
-        <p>Our family painting crew needed a concise estimate for a new-construction interior. The details about drywall, pre-primed trim, scaffolding, and payment milestones had to agree across the document.</p>
+        </div>
       </div>
-      <dl>
-        <div><dt>What I did</dt><dd>I used ChatGPT to organize the job details into scope, materials, exclusions, and payment terms. I checked the draft against the job requirements and corrected the scope for factory-primed trim.</dd></div>
-        <div><dt>What changed</dt><dd>I had a one-page estimate with clear scope, a payment schedule, and a list of details for the site walkthrough. I can use the same drafting and review process on the next bid.</dd></div>
-      </dl>
-    </article>
-    <div class="projects">
-      <article class="project" aria-labelledby="promptdiff">
-        <div class="art trace" role="img" aria-label="Illustrative analysis report. JSON parsing and tool call order passed. A required field failed.">
-          <p>Example regression report</p>
-          <div class="row"><span>JSON parses</span><strong>PASS</strong></div>
-          <div class="row"><span>Required field</span><strong class="warn">FAIL</strong></div>
-          <div class="row"><span>Tool call order</span><strong>PASS</strong></div>
-        </div>
-        <div class="project-body">
-          <p class="label">AI evaluation · Python</p>
-          <h3 id="promptdiff">RUNE PromptDiff</h3>
-          <p>An offline command-line tool I built to compare saved model runs. It checks JSON, required fields, and recorded tool calls, then reports what changed.</p>
-          <a href="https://rune-labs.itch.io/promptdiff">View the release and examples</a>
-        </div>
-      </article>
-      <article class="project" aria-labelledby="instruments">
-        <div class="art demo">
-          <video controls playsinline preload="none" poster="../assets/707x.jpg" src="../assets/707x.mp4" aria-label="707-X audio and interface demo"></video>
-        </div>
-        <div class="project-body">
-          <p class="label">Audio software · Synthesis</p>
-          <h3 id="instruments">Rune Labs Instruments</h3>
-          <p>I develop free software synths for electronic music. Play the demo to hear the 707-X acid bass synth and see its sequencer.</p>
-          <a href="../#instruments">Explore the instrument releases</a>
-        </div>
-      </article>
-      <article class="project" aria-labelledby="jam-title">
-        <div class="art jam"><p><strong>14</strong><span>submitted games</span></p></div>
-        <div class="project-body">
-          <p class="label">Community · Game development</p>
-          <h3 id="jam-title">The Lost PS2 Jam</h3>
-          <p>I hosted a free game jam, published the entry guidelines, and helped participants get started. Fourteen teams and creators submitted games.</p>
-          <a href="https://itch.io/jam/the-lost-ps2-jam">See the jam and submissions</a>
-        </div>
-      </article>
+    </section>
+
+    <section class="community section" id="community" aria-labelledby="community-heading">
+      <div class="wrap community-grid">
+        <div><p class="eyebrow">Proposed community session</p><h2 id="community-heading">A hands-on estimating day for local trades.</h2></div>
+        <p>I’d work alongside a painting or remodeling crew. We’d turn the notes from a past job into a draft estimate and a review checklist. The owner would run a second example and check the output against their own notes and prices.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div><h2>Contact Gabriel</h2><a class="email" href="mailto:rune-labs-dev@proton.me">rune-labs-dev@proton.me</a></div>
+      <nav class="nav" aria-label="Project profiles">
+        <a href="https://rune-labs.itch.io/">itch.io</a>
+        <a href="https://github.com/Jyggalagg-design">GitHub</a>
+        <a href="../">Instrument downloads</a>
+      </nav>
     </div>
-  </section>
+  </footer>
 
-  <section class="community" id="community" aria-labelledby="community-title">
-    <div class="wrap community-grid">
-      <div><p class="label">Proposed community session</p><h2 id="community-title">A hands-on estimating day for local trades.</h2></div>
-      <div><p>I’d work alongside a painting or remodeling crew. We’d pick one past job, turn the site notes into a draft estimate, and build a review checklist the owner can use on the next quote.</p><p>The session ends with the owner running a second example and checking the output against their own notes and prices.</p></div>
+  <dialog id="media-dialog" aria-labelledby="media-title">
+    <div class="media-frame">
+      <header><h2 id="media-title"></h2><button type="button" class="media-close" id="media-close">Close</button></header>
+      <video id="demo-video" controls playsinline preload="none" hidden></video>
+      <audio id="demo-audio" controls preload="none" hidden></audio>
     </div>
-  </section>
-</main>
-<footer class="footer" id="contact">
-  <div class="wrap footer-grid">
-    <div><h2>Contact Gabriel</h2><a class="email" href="mailto:rune-labs-dev@proton.me">rune-labs-dev@proton.me</a></div>
-    <nav aria-label="Project profiles"><a href="https://rune-labs.itch.io/">itch.io</a><a href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments">GitHub</a></nav>
-  </div>
-</footer>
-<script>
-  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-  const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
-
-  function selectTab(tab, moveFocus = false) {
-    for (const item of tabs) {
-      const active = item === tab;
-      item.setAttribute("aria-selected", String(active));
-      item.tabIndex = active ? 0 : -1;
-      document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
-    }
-    if (moveFocus) tab.focus();
-  }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => selectTab(tab));
-    tab.addEventListener("keydown", (event) => {
-      if (!keys.includes(event.key)) return;
-      event.preventDefault();
-      let next = index;
-      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-      if (event.key === "Home") next = 0;
-      if (event.key === "End") next = tabs.length - 1;
-      selectTab(tabs[next], true);
-    });
-  });
-</script>
+  </dialog>
 </body>
 </html>
