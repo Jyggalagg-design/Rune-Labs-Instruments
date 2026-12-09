@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gabriel Alvarez builds AI workflows, offline developer tools, and software instruments at Rune Labs.">
+<meta name="theme-color" content="#172322">
+<title>Gabriel Alvarez · Rune Labs</title>
+<link rel="canonical" href="https://jyggalagg-design.github.io/Rune-Labs-Instruments/portfolio/">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+:root{color-scheme:light;--ink:#172322;--deep:#263d35;--lime:#def493;--soft:#d9e5db;--paper:#f6f5ed;--white:#fffdf8;--muted:#485852;--line:#dadfd3;--moss:#42614a;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd,ul{margin:0}
+body{font-size:1rem;line-height:1.63;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #5e8b52;outline-offset:3px}
+.wrap{width:min(calc(100% - 5rem),74rem);margin-inline:auto}
+.skip{position:fixed;z-index:10;top:.5rem;left:.5rem;padding:.65rem .9rem;background:var(--white);color:var(--ink);transform:translateY(-200%)}
+.skip:focus{transform:none}
+.top,.footer{background:var(--ink);color:var(--white)}
+.top{border-bottom:1px solid #3b4b43}
+.nav,.footer-grid{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav{min-height:4.35rem}
+.nav a{text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap;font-size:.92rem;font-weight:750;letter-spacing:.16em}
+.mark{display:grid;gap:3px;width:1.5rem;padding:.1rem;transform:rotate(-27deg)}
+.mark i{height:3px;background:var(--lime);border-radius:2px}
+.mark i:first-child,.mark i:last-child{width:70%}
+.mark i:last-child{justify-self:end}
+nav{display:flex;flex-wrap:wrap;gap:clamp(.7rem,2.7vw,2rem)}
+nav a{color:var(--soft);font-weight:650;font-size:.94rem}
+nav a:hover{color:var(--lime)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,var(--deep),transparent 54%),var(--ink);color:var(--white)}
+.hero::before{content:"";position:absolute;inset:0 0 0 43%;z-index:-1;background-image:linear-gradient(#d7e3d41c 1px,transparent 1px),linear-gradient(90deg,#d7e3d41c 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(112deg,transparent,#000)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(3.35rem,7vw,6.15rem)}
+.label{font-size:.875rem;line-height:1.35;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:var(--moss)}
+.hero .label{color:var(--lime)}
+h1{margin:1.1rem 0 1.55rem -.05em;font-size:clamp(4.2rem,8.25vw,7.9rem);font-weight:780;line-height:.89;letter-spacing:-.083em}
+h1 span{color:var(--lime)}
+.intro>p:not(.label){max-width:29rem;color:var(--soft);font-size:clamp(1.05rem,1.6vw,1.22rem)}
+.button{display:inline-flex;min-height:3rem;align-items:center;background:var(--lime);color:var(--ink);border-radius:.3rem;padding:.74rem 1.17rem;margin-top:1.6rem;font-weight:730;text-decoration:none}
+.button:hover{background:#eefcb9}
+.field{min-width:0;padding:clamp(.8rem,2.6vw,1.5rem);background:#fbfcf1;color:var(--ink);border:1px solid #f3f4ec;border-radius:.6rem;box-shadow:0 20px 54px #070e0c6b}
+.field header{margin:.15rem .1rem 1.05rem;display:flex;gap:.85rem;align-items:center}
+.indicator{width:.7rem;height:.7rem;border-radius:50%;background:#77a757;box-shadow:0 0 0 5px #e5ecd7;flex:none}
+.field h2{font-size:clamp(1.04rem,2vw,1.43rem);line-height:1.2;letter-spacing:-.044em}
+.field header p{margin-top:.25rem;font-size:.9rem;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;background:#e9eddf;border-radius:.32rem;margin-bottom:.8rem}
+.tabs button{min-height:2.72rem;border:0;border-radius:.18rem;padding:.36rem .16rem;background:transparent;color:#41524a;cursor:pointer;font:700 .9rem/1.24 Inter,system-ui,sans-serif}
+.tabs button:hover{background:#f6f8f0}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#f6faed}
+.paper{min-height:16rem;padding:clamp(.85rem,2.4vw,1.35rem);border:1px solid #d7dfd1;border-radius:.3rem;background:white}
+.paper p{font-size:.88rem;color:var(--moss);font-weight:700}
+.paper h3{font-size:clamp(1.32rem,2.6vw,1.9rem);letter-spacing:-.045em;line-height:1.2;margin:.28rem 0 .78rem}
+.paper ul{list-style:none;padding:0}
+.paper li{display:flex;align-items:baseline;gap:.58rem;padding:.43rem 0;border-top:1px solid #e8ece5;font-size:.95rem;line-height:1.38}
+.paper li::before{content:"";width:.44rem;height:.44rem;flex:none;background:#91a570;border-radius:1px}
+.work{padding-block:clamp(3.3rem,6vw,6rem)}
+.section-title, .community h2{font-size:clamp(2.35rem,5.4vw,4.5rem);font-weight:755;letter-spacing:-.067em;line-height:1.02;margin:.45rem 0 1.4rem}
+.case{display:grid;grid-template-columns:1fr 1.16fr;gap:clamp(1.3rem,5vw,4.5rem);padding:clamp(1.22rem,3.5vw,2.8rem);background:var(--white);border:1px solid var(--line);border-left:.28rem solid #85a963;border-radius:.43rem}
+.case h3{font-size:clamp(1.88rem,3.85vw,3.35rem);font-weight:745;letter-spacing:-.062em;line-height:1.04;margin:.48rem 0 .7rem}
+.case p:not(.label),.case dd,.project p:not(.label){color:var(--muted)}
+dt{font-weight:750;margin-bottom:.15rem}
+.case dl>div+div{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.8rem}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.project{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:.43rem;background:var(--white)}
+.project-body{display:flex;flex-direction:column;flex:1;padding:1.25rem}
+.project h3{font-size:clamp(1.36rem,2.25vw,1.93rem);line-height:1.16;letter-spacing:-.045em;margin:.28rem 0 .55rem}
+.project-body>p:not(.label){margin-bottom:1rem}
+.project-body>a{width:fit-content;margin-top:auto;color:#345a42;font-weight:720}
+.art{min-height:12.8rem}
+.trace{background:#263531;color:#ebf4ec;padding:1.1rem 1.28rem;font: .92rem/1.5 ui-monospace,Consolas,monospace}
+.trace>p:not(.label){color:#c9dcc9;margin-bottom:.75rem}
+.trace .row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.46rem 0;border-top:1px solid #475c51}
+.trace strong{color:#d7f294}
+.trace .warn{color:#ffd0a1}
+.demo{display:grid;place-items:center;background:#182c2e;overflow:hidden}
+.demo video{display:block;width:100%;height:12.8rem;object-fit:contain}
+.jam{position:relative;isolation:isolate;display:grid;align-items:end;background:#dbecd0;color:#204331;overflow:hidden;padding:1.18rem 1.43rem}
+.jam::before{content:"";position:absolute;inset:-52% -83% -76% 0;z-index:-1;transform:perspective(14rem) rotateX(36deg) rotateZ(-22deg);background-image:linear-gradient(#51856270 1px,transparent 1px),linear-gradient(90deg,#51856270 1px,transparent 1px);background-size:1.4rem 1.4rem;mask-image:linear-gradient(135deg,transparent 20%,#000 64%)}
+.jam>p:not(.label){color:#204331;font-weight:720}
+.jam strong,.jam span{display:block}
+.jam strong{font-size:5.5rem;line-height:.91;letter-spacing:-.1em}
+.jam span{margin-top:.43rem}
+.community{background:#e5eadb;padding-block:clamp(2.65rem,6vw,5.2rem)}
+.community-grid{display:grid;grid-template-columns:1fr .88fr;align-items:center;gap:clamp(1.2rem,5vw,4.8rem)}
+.community h2{font-size:clamp(2rem,4.55vw,3.72rem);margin-bottom:0}
+.community div>p:not(.label){color:#344638;font-size:clamp(1rem,1.5vw,1.14rem)}
+.community p+p{margin-top:.75rem}
+.footer{padding-block:2.45rem}
+.footer h2{font-size:1.3rem;letter-spacing:-.035em}
+.email{color:var(--lime);overflow-wrap:anywhere}
+.top :focus-visible,.intro :focus-visible,.footer :focus-visible{outline-color:var(--lime)}
+@media(max-width:58rem){.wrap{width:min(calc(100% - 3.2rem),74rem)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:45rem){.hero-grid,.case,.projects,.community-grid{grid-template-columns:1fr}.hero-grid{gap:2.2rem}.hero::before{inset:30% 0 0}.intro h1{font-size:clamp(3.2rem,10.35vw,5.75rem);line-height:.94}.intro h1 br{display:none}.footer-grid{flex-wrap:wrap}}
+@media(max-width:25rem){.wrap{width:calc(100% - 1.75rem)}.nav{gap:.45rem}.brand{letter-spacing:.09em;gap:.35rem}.nav nav{gap:.57rem}.nav nav a{font-size:.87rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#main" aria-label="Rune Labs home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>RUNE LABS</a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#community">Community</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <p class="label">Software developer &amp; tradesperson</p>
+        <h1 id="title">Gabriel<br> Alvarez<span>.</span></h1>
+        <p>I work in my family’s painting business and build software at Rune Labs. My work includes small-business workflows, AI testing tools, and software instruments.</p>
+        <a class="button" href="#work">Explore selected work</a>
+      </div>
+      <section class="field" aria-labelledby="field-title">
+        <header><span class="indicator" aria-hidden="true"></span><div><h2 id="field-title">An estimate, from notes to review</h2><p>Walkthrough with sample details</p></div></header>
+        <div class="tabs" role="tablist" aria-label="Estimate walkthrough">
+          <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="true">Job notes</button>
+          <button type="button" role="tab" id="tab-scope" aria-controls="panel-scope" aria-selected="false" tabindex="-1">Draft scope</button>
+          <button type="button" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">Owner review</button>
+        </div>
+        <div class="paper" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0">
+          <p>Interior paint · New construction</p><h3>Walkthrough notes</h3>
+          <ul><li>New drywall on walls and ceilings.</li><li>Trim arrives factory-primed.</li><li>Stairwell access needs scaffolding.</li><li>Confirm surface quantities on site.</li></ul>
+        </div>
+        <div class="paper" role="tabpanel" id="panel-scope" aria-labelledby="tab-scope" tabindex="0" hidden>
+          <p>Interior paint · Estimate draft</p><h3>Scope of work</h3>
+          <ul><li>Protect floors and mask openings.</li><li>Prime new drywall and apply finish coats.</li><li>Prep factory-primed trim for finish coats.</li><li>Include scaffold setup and cleanup.</li></ul>
+        </div>
+        <div class="paper" role="tabpanel" id="panel-review" aria-labelledby="tab-review" tabindex="0" hidden>
+          <p>Interior paint · Crew review</p><h3>Verify before quoting</h3>
+          <ul><li>Confirm which trim comes primed.</li><li>Check access, quantities, and finish details.</li><li>Review exclusions with the builder.</li><li>Check payment milestones against the total.</li></ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap work" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title">Selected work</h2>
+    <article class="case" aria-labelledby="estimate-title">
+      <div>
+        <p class="label">Small business · AI-assisted estimating</p>
+        <h3 id="estimate-title">A clearer bid for a painting job.</h3>
+        <p>Our family painting crew needed a concise estimate for a new-construction interior. The details about drywall, pre-primed trim, scaffolding, and payment milestones had to agree across the document.</p>
+      </div>
+      <dl>
+        <div><dt>What I did</dt><dd>I used ChatGPT to organize the job details into scope, materials, exclusions, and payment terms. I checked the draft against the job requirements and corrected the scope for factory-primed trim.</dd></div>
+        <div><dt>What changed</dt><dd>I had a one-page estimate with clear scope, a payment schedule, and a list of details for the site walkthrough. I can use the same drafting and review process on the next bid.</dd></div>
+      </dl>
+    </article>
+    <div class="projects">
+      <article class="project" aria-labelledby="promptdiff">
+        <div class="art trace" role="img" aria-label="Illustrative analysis report. JSON parsing and tool call order passed. A required field failed.">
+          <p>Example regression report</p>
+          <div class="row"><span>JSON parses</span><strong>PASS</strong></div>
+          <div class="row"><span>Required field</span><strong class="warn">FAIL</strong></div>
+          <div class="row"><span>Tool call order</span><strong>PASS</strong></div>
+        </div>
+        <div class="project-body">
+          <p class="label">AI evaluation · Python</p>
+          <h3 id="promptdiff">RUNE PromptDiff</h3>
+          <p>An offline command-line tool I built to compare saved model runs. It checks JSON, required fields, and recorded tool calls, then reports what changed.</p>
+          <a href="https://rune-labs.itch.io/promptdiff">View the release and examples</a>
+        </div>
+      </article>
+      <article class="project" aria-labelledby="instruments">
+        <div class="art demo">
+          <video controls playsinline preload="none" poster="../assets/707x.jpg" src="../assets/707x.mp4" aria-label="707-X audio and interface demo"></video>
+        </div>
+        <div class="project-body">
+          <p class="label">Audio software · Synthesis</p>
+          <h3 id="instruments">Rune Labs Instruments</h3>
+          <p>I develop free software synths for electronic music. Play the demo to hear the 707-X acid bass synth and see its sequencer.</p>
+          <a href="../#instruments">Explore the instrument releases</a>
+        </div>
+      </article>
+      <article class="project" aria-labelledby="jam-title">
+        <div class="art jam"><p><strong>14</strong><span>submitted games</span></p></div>
+        <div class="project-body">
+          <p class="label">Community · Game development</p>
+          <h3 id="jam-title">The Lost PS2 Jam</h3>
+          <p>I hosted a free game jam, published the entry guidelines, and helped participants get started. Fourteen teams and creators submitted games.</p>
+          <a href="https://itch.io/jam/the-lost-ps2-jam">See the jam and submissions</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="community" id="community" aria-labelledby="community-title">
+    <div class="wrap community-grid">
+      <div><p class="label">Proposed community session</p><h2 id="community-title">A hands-on estimating day for local trades.</h2></div>
+      <div><p>I’d work alongside a painting or remodeling crew. We’d pick one past job, turn the site notes into a draft estimate, and build a review checklist the owner can use on the next quote.</p><p>The session ends with the owner running a second example and checking the output against their own notes and prices.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="contact">
+  <div class="wrap footer-grid">
+    <div><h2>Contact Gabriel</h2><a class="email" href="mailto:rune-labs-dev@proton.me">rune-labs-dev@proton.me</a></div>
+    <nav aria-label="Project profiles"><a href="https://rune-labs.itch.io/">itch.io</a><a href="https://github.com/Jyggalagg-design/Rune-Labs-Instruments">GitHub</a></nav>
+  </div>
+</footer>
+<script>
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+
+  function selectTab(tab, moveFocus = false) {
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+    }
+    if (moveFocus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      selectTab(tabs[next], true);
+    });
+  });
+</script>
+</body>
+</html>
