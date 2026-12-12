@@ -13,6 +13,26 @@
   <link rel="canonical" href="https://jyggalagg-design.github.io/Rune-Labs-Instruments/portfolio/">
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="portfolio.css">
+  <style>
+    .services { padding-top: 0; }
+    .services-header { margin-bottom: 1.35rem; }
+    .services-header .section-title { margin: .45rem 0 .65rem; }
+    .services-header > p:last-child { color: var(--muted); font-weight: 650; }
+    .services-grid .project-content { padding: clamp(1.15rem, 2.4vw, 1.8rem); }
+    .service h3 { font-size: clamp(1.24rem, 2vw, 1.65rem); line-height: 1.15; letter-spacing: -.035em; }
+    .service .service-price { color: var(--ink); font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 780; margin: .65rem 0 .85rem; }
+    .service .service-time { margin-top: auto; padding-top: 1rem; font-weight: 725; color: var(--green); }
+    .services-contact { margin-top: .85rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: clamp(1rem, 2.4vw, 1.6rem); border: 1px solid var(--line); border-radius: .47rem; background: var(--deep); color: var(--surface); }
+    .services-contact p { flex: 1 1 22rem; min-width: 0; }
+    .services-contact p a { color: var(--lime); overflow-wrap: anywhere; }
+    .services-contact :focus-visible { outline-color: var(--lime); }
+    .site-header .nav .hire-link { color: var(--lime); font-weight: 750; }
+    @media (max-width: 47rem) {
+      .header-inner { flex-wrap: wrap; padding-block: .65rem; gap: .65rem; }
+      .services-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 37rem) { .services-contact .button { width: 100%; } }
+  </style>
   <script src="portfolio.js" defer></script>
   <title>Gabriel Alvarez · Rune Labs Portfolio</title>
 </head>
@@ -24,6 +44,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#featured">Featured</a>
         <a href="#work">Projects</a>
+        <a class="hire-link" href="#work-with-me">Hire me</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -36,7 +57,7 @@
           <p class="eyebrow">Rune Labs portfolio</p>
           <h1 id="page-title">Gabriel<br> Alvarez<span>.</span></h1>
           <p>I build 3D art compilers, software instruments, CLAP audio plugins, games, and tools for developers and small businesses.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#work">Browse 54 projects</a><a class="button button-quiet" href="#instruments" data-catalog-jump>Explore instruments</a><a class="button button-quiet" href="../">Download free instruments</a></div>
+          <div class="hero-actions"><a class="button button-primary" href="#work-with-me">Work with me</a><a class="button button-quiet" href="#work">Browse 54 projects</a><a class="button button-quiet" href="#instruments" data-catalog-jump>Explore instruments</a><a class="button button-quiet" href="../">Download free instruments</a></div>
         </div>
         <figure class="hero-figure">
           <img src="geometry-study.webp" alt="Illustrated low-polygon stone arch and steps, with the edges of its triangular faces visible" width="1120" height="760" fetchpriority="high">
@@ -68,6 +89,44 @@
           </div>
           <a class="feature-cover" href="../assets/all-six.mp4" data-media="video" data-title="Rune Labs instrument showcase" data-poster="../assets/all-six.jpg" aria-label="Rune Labs instrument showcase"><img src="../assets/all-six.jpg" width="540" height="960" alt="A stack of Rune Labs instrument interfaces" loading="lazy" decoding="async"><span class="showcase-label"><i class="play-icon" aria-hidden="true"></i> Showcase</span></a>
         </article>
+      </div>
+    </section>
+
+    <section class="wrap section services" id="work-with-me" aria-labelledby="services-title">
+      <header class="services-header">
+        <p class="eyebrow">Independent development · Rune Labs</p>
+        <h2 class="section-title" id="services-title">Work with me</h2>
+        <p>Fixed prices, half up front, a test build every week. No subscription.</p>
+      </header>
+      <div class="project-grid services-grid">
+        <article class="project service">
+          <div class="project-content">
+            <h3>Plugin Fix and Ship</h3>
+            <p class="service-price">$350 to $800</p>
+            <p>Fix a bug or crash in an existing plugin, rebuild an older plugin, or add a CLAP version.</p>
+            <p class="service-time">3 to 7 days.</p>
+          </div>
+        </article>
+        <article class="project service">
+          <div class="project-content">
+            <h3>Custom Instrument or Plugin</h3>
+            <p class="service-price">$1,500 to $4,000</p>
+            <p>A new synth, sampler instrument or effect built from your sounds or spec, in two milestones with weekly demo builds.</p>
+            <p class="service-time">2 to 4 weeks.</p>
+          </div>
+        </article>
+        <article class="project service">
+          <div class="project-content">
+            <h3>Game Tool</h3>
+            <p class="service-price">$400 to $1,500</p>
+            <p>A Unity or Unreal editor tool, asset pipeline tool, release checker or audio hookup.</p>
+            <p class="service-time">1 to 2 weeks.</p>
+          </div>
+        </article>
+      </div>
+      <div class="services-contact">
+        <p>Something else? Email <a href="mailto:rune-labs-dev@proton.me">rune-labs-dev@proton.me</a> with what you need, and I'll reply with a fixed quote.</p>
+        <a class="button button-primary" href="mailto:rune-labs-dev@proton.me?subject=Rune%20Labs%20project%20inquiry">Ask about a project</a>
       </div>
     </section>
 
