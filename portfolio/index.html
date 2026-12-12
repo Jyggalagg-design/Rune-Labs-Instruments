@@ -18,6 +18,12 @@
     .services-header { margin-bottom: 1.35rem; }
     .services-header .section-title { margin: .45rem 0 .65rem; }
     .services-header > p:last-child { color: var(--muted); font-weight: 650; }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-deliverables { color: var(--muted); padding-left: 1.1rem; margin-top: .75rem; font-size: .95rem; line-height: 1.55; }
+    .service-deliverables li + li { margin-top: .2rem; }
+    .service .service-payment { margin-top: .45rem; }
+    .prototype-inquiry { background: var(--deep); color: var(--surface); margin-top: .85rem; }
+    .prototype-inquiry:hover { background: var(--green); }
     .services-grid .project-content { padding: clamp(1.15rem, 2.4vw, 1.8rem); }
     .service h3 { font-size: clamp(1.24rem, 2vw, 1.65rem); line-height: 1.15; letter-spacing: -.035em; }
     .service .service-price { color: var(--ink); font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 780; margin: .65rem 0 .85rem; }
@@ -121,6 +127,23 @@
             <p class="service-price">$400 to $1,500</p>
             <p>A Unity or Unreal editor tool, asset pipeline tool, release checker or audio hookup.</p>
             <p class="service-time">1 to 2 weeks.</p>
+          </div>
+        </article>
+        <article class="project service" id="rapid-prototype">
+          <div class="project-content">
+            <h3>Rapid Prototype</h3>
+            <p class="service-price">$500</p>
+            <p>From idea to working software. A professionally designed, interactive prototype built around one clearly scoped core workflow.</p>
+            <ul class="service-deliverables">
+              <li>Custom user interface and UX design</li>
+              <li>One functional core workflow</li>
+              <li>Working interactive software prototype</li>
+              <li>One revision included</li>
+              <li>Source code delivery</li>
+            </ul>
+            <p class="service-time">Target delivery: 5 to 7 days.</p>
+            <p class="service-payment">$250 upfront. $250 upon completion. Larger projects quoted separately.</p>
+            <a class="button prototype-inquiry" href="mailto:rune-labs-dev@proton.me?subject=Rapid%20Prototype%20-%20project%20inquiry">Ask about a prototype</a>
           </div>
         </article>
       </div>
